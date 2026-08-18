@@ -12,6 +12,11 @@ Gem::Specification.new do |spec|
   spec.homepage      = 'https://github.com/thekompanee/fuubar'
   spec.licenses      = ['MIT']
 
+  # Matches the oldest Ruby still exercised by the CI matrix in
+  # .github/workflows/testing.yml; fuubar's own code has no newer syntax
+  # requirements.
+  spec.required_ruby_version = '>= 2.1'
+
   spec.cert_chain    = ['certs/thekompanee.pem']
   spec.signing_key   = File.expand_path('~/.gem/certs/thekompanee-private_key.pem') if $0 =~ /gem\z/
 

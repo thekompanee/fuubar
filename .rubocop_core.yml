@@ -84,7 +84,7 @@ AllCops:
 
 Bundler/GemComment:
   Enabled:                                    false
-  IgnoredGems:                                []
+  AllowedGems:                                []
   OnlyFor:                                    []
 
 Bundler/DuplicatedGem:
@@ -393,7 +393,7 @@ Layout/IndentationStyle:
 Layout/IndentationWidth:
   Enabled:                                    true
   Width:                                      2
-  IgnoredPatterns:
+  AllowedPatterns:
     - '^\s*(module|class)'
 
 Layout/InitialIndentation:
@@ -411,8 +411,8 @@ Layout/LineLength:
   Max:                                        90
   AllowHeredoc:                               true
   AllowURI:                                   true
-  IgnoreCopDirectives:                        true
-  IgnoredPatterns:
+  AllowCopDirectives:                         true
+  AllowedPatterns:
     - "\\s+raise_error\\([^)]+\\)$"                                             # raise_error(LongClassName)
     - "^(\\s+|.*)'[^']+'\\s+=\\>\\s+'[^']+',$"                                  # 'foo' => 'really_long_string',
     - "^(\\s+|.*)'[^']+'\\s+=\\>\\s+\\\"[^\\\"]+\\\",$"                         # 'foo' => "really_long_string",
@@ -794,8 +794,8 @@ Lint/NoReturnInBeginEndBlocks:
 
 Lint/NumberConversion:
   Enabled:                                    true
-  IgnoredMethods:                             []
-  IgnoredClasses:
+  AllowedMethods:                             []
+  AllowedClasses:
     - 'Time'
     - 'DateTime'
 
@@ -989,7 +989,7 @@ Metrics/AbcSize:
   Enabled:                                    true
   CountRepeatedAttributes:                    false
   Max:                                        17.0
-  IgnoredMethods:                             []
+  AllowedMethods:                             []
   Exclude:
     - '/**/db/sample.rb'
 
@@ -1027,7 +1027,7 @@ Metrics/BlockLength:
     - '/**/spec/shared/**/*.rb'
     - '/**/spec/support/**/*.rb'
     - '/**/Rakefile'
-  IgnoredMethods:
+  AllowedMethods:
     - 'namespace'
     - 'draw'
     - 'context'
@@ -1066,7 +1066,7 @@ Metrics/MethodLength:
   Enabled:                                    true
   CountComments:                              false
   Max:                                        30
-  IgnoredMethods:                             []
+  AllowedMethods:                             []
   CountAsOne:
     - 'array'
     - 'hash'
@@ -1152,7 +1152,7 @@ Naming/MemoizedInstanceVariableName:
 Naming/MethodName:
   Enabled:                                    true
   EnforcedStyle:                              'snake_case'
-  IgnoredPatterns:                            []
+  AllowedPatterns:                            []
 
 Naming/MethodParameterName:
   Enabled:                                    true
@@ -1173,7 +1173,7 @@ Naming/MethodParameterName:
     - 'to'
   ForbiddenNames:                             []
 
-Naming/PredicateName:
+Naming/PredicatePrefix:
   Enabled:                                    true
   AllowedMethods:
     - 'is_a?'
@@ -1323,7 +1323,7 @@ Style/ClassCheck:
 
 Style/ClassEqualityComparison:
   Enabled:                                    true
-  IgnoredMethods:
+  AllowedMethods:
     - '=='
     - 'equal?'
     - 'eql?'
@@ -1606,14 +1606,14 @@ Style/MethodCallWithArgsParentheses:
   AllowParenthesesInChaining:                 true
   AllowParenthesesInMultilineCall:            true
   IgnoreMacros:                               true
-  IgnoredMethods:
+  AllowedMethods:
     - 'puts'
-  IgnoredPatterns:                            []
+  AllowedPatterns:                            []
   IncludedMacros:                             []
 
 Style/MethodCallWithoutArgsParentheses:
   Enabled:                                    true
-  IgnoredMethods:                             []
+  AllowedMethods:                             []
 
 Style/MethodDefParentheses:
   Enabled:                                    true
@@ -1751,7 +1751,7 @@ Style/NumericLiterals:
 Style/NumericPredicate:
   Enabled:                                    true
   EnforcedStyle:                              'comparison'
-  IgnoredMethods:                             []
+  AllowedMethods:                             []
 
 Style/OneLineConditional:
   Enabled:                                    true
@@ -1995,7 +1995,7 @@ Style/SymbolLiteral:
 
 Style/SymbolProc:
   Enabled:                                    true
-  IgnoredMethods:
+  AllowedMethods:
     - 'respond_to'
     - 'define_method'
 

@@ -2,7 +2,6 @@
 
 require 'fuubar'
 require 'stringio'
-require 'ostruct'
 
 # rubocop:disable RSpec/MultipleMemoizedHelpers
 describe ::Fuubar do
@@ -265,6 +264,63 @@ describe ::Fuubar do
       formatter.message message_notification
 
       expect(fuubar_results).to end_with "My Message\n 0/2 |>                |  ETA: ??:??:?? \r"
+    end
+
+    context 'and the progress bar does not support logging' do
+      before(:each) do
+        formatter.progress = instance_double(::ProgressBar::Base)
+
+        output.rewind
+
+        formatter.message message_notification
+      end
+
+      it 'falls back to the default formatter behavior' do
+        expect(fuubar_results).to start_with "My Message\n"
+      end
+    end
+
+    context 'and an example ticks' do
+      before(:each) do
+        output.rewind
+
+        formatter.example_tick(message_notification)
+      end
+
+      it 'refreshes the progress bar' do
+        expect(fuubar_results).to start_with "\e[32m 0/2 |>                |  ETA: ??:??:?? \r\e[0m"
+      end
+    end
+
+    describe '#example_tick_thread' do
+      after(:each) { ::RSpec.configuration.fuubar_auto_refresh = false }
+
+      context 'when auto-refresh is disabled' do
+        it 'never ticks the progress bar on its own' do
+          allow(formatter).to receive(:example_tick)
+
+          thread = formatter.example_tick_thread
+
+          sleep 1.1
+
+          thread.kill
+
+          expect(formatter).not_to have_received(:example_tick)
+        end
+      end
+
+      context 'when auto-refresh is enabled' do
+        before(:each) { ::RSpec.configuration.fuubar_auto_refresh = true }
+
+        it 'wakes up once per second to re-tick the progress bar' do
+          thread = formatter.example_tick_thread
+          thread.report_on_exception = false
+
+          sleep 1.1
+
+          expect { thread.join }.to raise_error(NameError, /notification/)
+        end
+      end
     end
   end
 end

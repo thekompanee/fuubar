@@ -21,6 +21,7 @@ jobs:
           - 2.6
           - 2.7
           - 3.0
+          - 4.0.6
           - ruby-head
         include:
           - ruby:                 2.1
@@ -32,10 +33,17 @@ jobs:
           - ruby:                 2.3
             bundler:              1
 
+          - ruby:                 4.0.6
+            bundler:              4
+
     continue-on-error: ${{ endsWith(matrix.ruby, 'head') }}
 
     env:
       BUNDLE_GEMFILE:             "./gemfiles/v${{ matrix.bundler || '2' }}/Gemfile"
+      # RSpec doesn't need the linting/console tooling in these groups, and
+      # excluding them keeps this job's install step independent of whatever
+      # rubocop/awesome_print versions those gemfiles happen to have locked.
+      BUNDLE_WITHOUT:             "development:console"
 
     steps:
       - name:                     "Checkout Code"

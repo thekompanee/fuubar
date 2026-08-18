@@ -16,7 +16,7 @@ GEM
       ast (~> 2.4.1)
     rainbow (3.0.0)
     regexp_parser (2.0.1)
-    rexml (3.2.4)
+    rexml (3.4.4)
     rspec (3.8.0)
       rspec-core (~> 3.8.0)
       rspec-expectations (~> 3.8.0)

@@ -2,7 +2,7 @@
 
 # Last updated to 2.1.0
 
-require:
+plugins:
   - 'rubocop-rspec'
 
 ################################################################################
@@ -33,15 +33,6 @@ RSpec/BeforeAfterAll:
     - 'spec/spec_helper.rb'
     - 'spec/rails_helper.rb'
     - 'spec/support/**/*.rb'
-
-RSpec/Capybara/CurrentPathExpectation:
-  Enabled:                        true
-
-RSpec/Capybara/FeatureMethods:
-  Enabled:                        true
-
-RSpec/Capybara/VisibilityMatcher:
-  Enabled:                        true
 
 RSpec/ContextMethod:
   Enabled:                        true
@@ -137,22 +128,11 @@ RSpec/ExpectInHook:
 RSpec/ExpectOutput:
   Enabled:                        true
 
-RSpec/FactoryBot/AttributeDefinedStatically:
-  Enabled:                        true
+RSpec/SpecFilePathFormat:
+  Enabled:                        false
 
-RSpec/FactoryBot/CreateList:
+RSpec/SpecFilePathSuffix:
   Enabled:                        true
-
-RSpec/FactoryBot/FactoryClassName:
-  Enabled:                        true
-
-RSpec/FilePath:
-  Enabled:                        true
-  IgnoreMethods:                  false
-  SpecSuffixOnly:                 true
-  CustomTransform:
-    RuboCop: 'rubocop'
-    RSpec:   'rspec'
 
 RSpec/Focus:
   Enabled:                        true
@@ -253,10 +233,6 @@ RSpec/PredicateMatcher:
   EnforcedStyle:                  'inflected'
   AllowedExplicitMatchers:        []
 
-RSpec/Rails/HttpStatus:
-  Enabled:                        true
-  EnforcedStyle:                  'numeric'
-
 RSpec/ReceiveCounts:
   Enabled:                        true
 
@@ -313,7 +289,7 @@ RSpec/VariableDefinition:
 RSpec/VariableName:
   Enabled:                        true
   EnforcedStyle:                  'snake_case'
-  IgnoredPatterns:                []
+  AllowedPatterns:                []
 
 RSpec/VerifiedDoubles:
   Enabled:                        true

@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+
+group :console do
+  gem 'awesome_print', '~> 1.7'
+end
+
+group :development do
+  gem 'rubocop',             '~> 1.6'
+  gem 'rubocop-performance', '~> 1.9'
+  gem 'rubocop-rspec',       '~> 3.0'
+end
+
+group :test do
+  gem 'simplecov', '~> 0.22', :require => false
+end
+
+# Specify your gem's dependencies in fuubar.gemspec
+gemspec
